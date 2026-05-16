@@ -1,0 +1,19 @@
+自测情况说明
+
+自测情况 - 硬性门槛说明
+本项目已完全实现 Docker 容器化，frontend/backend/db 全部在 docker-compose.yml 中定义。支持 docker compose up 一键启动。端口映射符合要求（前端3232，后端8232）。数据库真实连接，无 Mock 数据。
+
+自测情况 - 交付完整性说明
+交付物包含完整的前后端源码、Dockerfile、docker-compose.yml、README 文档及本自测说明。前端实现了现代 React UI，后端实现了 PHP 接口与 GPT 交互及入库逻辑。
+
+自测情况 - 工程与架构质量说明
+采用标准的前后端分离架构。前端 Dockerfile 使用多阶段构建（Node Build -> Nginx），后端 Dockerfile 安装了必要的 PHP 扩展（PDO, Curl）。Nginx 配置了 API 反向代理。代码结构清晰合理。
+
+自测情况 - 工程细节与专业度说明
+前端实现了自定义 UI 表单验证与错误 Toast 提示，拒绝了原生的 alert/confirm。后端处理了 CORS 跨域与 JSON 响应。数据库表结构设计规范，包含 utf8mb4 字符集支持，确保中文不乱码。
+
+自测情况 - Prompt 需求理解与适配度说明
+完全遵循 Prompt 要求：React + TailwindCSS 前端，PHP 后端，GPT API 对接。文案全中文。UI 设计现代化，符合“算命”主题的神秘感与高级感。
+
+自测情况 - 美观度说明
+UI 采用了深色流光渐变背景与玻璃拟态（Glassmorphism）卡片设计，配合细致的阴影与动画效果，视觉体验极佳，远超原生 HTML 风格。

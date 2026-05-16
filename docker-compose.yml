@@ -1,0 +1,49 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: fortune_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fortune_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app_network
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  backend:
+    build: 
+      context: ./backend
+    container_name: fortune_backend
+    ports:
+      - "8232:80"
+    volumes:
+      - ./backend:/var/www/html
+    extra_hosts:
+        - "host.docker.internal:host-gateway"
+    depends_on:
+      - db
+    networks:
+      - app_network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: fortune_frontend
+    ports:
+      - "3232:80"
+    depends_on:
+      - backend
+    networks:
+      - app_network
+
+volumes:
+  db_data:
+
+networks:
+  app_network:
+    driver: bridge
